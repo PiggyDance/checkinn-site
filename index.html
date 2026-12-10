@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkinn — Tap-to-Clock NFC Work Hour &amp; Attendance Tracker for Android</title>
+  <meta name="description" content="Tap an NFC tag at your desk to log check-ins and work hours effortlessly. Weekly &amp; monthly statistics, daily hour goals, 10 languages, and local-first privacy." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://checkinn.piggydance.tech/" />
+  <link rel="alternate" hreflang="en" href="https://checkinn.piggydance.tech/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://checkinn.piggydance.tech/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://checkinn.piggydance.tech/" />
+  <link rel="icon" href="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <meta name="theme-color" content="#07080c" />
+  <meta property="og:site_name" content="Checkinn" />
+  <meta property="og:title" content="Checkinn — Tap-to-Clock NFC Work Hour &amp; Attendance Tracker for Android" />
+  <meta property="og:description" content="Tap an NFC tag at your desk to log check-ins and work hours effortlessly. Weekly &amp; monthly statistics, daily hour goals, 10 languages, and local-first privacy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://checkinn.piggydance.tech/" />
+  <meta property="og:image" content="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Checkinn — Tap-to-Clock NFC Work Hour &amp; Attendance Tracker for Android" />
+  <meta name="twitter:description" content="Tap an NFC tag at your desk to log check-ins and work hours effortlessly. Weekly &amp; monthly statistics, daily hour goals, 10 languages, and local-first privacy." />
+  <meta name="twitter:image" content="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Checkinn: NFC Work Tracker",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Android 7.0+",
+  "inLanguage": "en",
+  "url": "https://checkinn.piggydance.tech/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=io.piggydance.checkinn",
+  "installUrl": "https://play.google.com/store/apps/details?id=io.piggydance.checkinn",
+  "image": "https://checkinn.piggydance.tech/assets/icon-512.png",
+  "description": "Tap an NFC tag at your desk to log check-ins and work hours effortlessly. Weekly & monthly statistics, daily hour goals, 10 languages, and local-first privacy.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PiggyDance",
+    "url": "https://piggydance.tech/",
+    "email": "narutow.cn@gmail.com"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Checkinn upload my check-in history to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Checkinn stores your check-in timestamps and statistics strictly on your local Android device and does not even request internet permission in its core build."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What kind of NFC tags work with Checkinn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard writable NFC NDEF tags (such as NTAG213/215/216 stickers) work seamlessly. You can also log or edit entries manually."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I erase my records?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can remove records inside the app, clear Checkinn's storage in Android Settings, or uninstall the app."
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #07080c;
+  --surface: #11131a;
+  --surface-2: #171a24;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f5f7;
+  --muted: #9a9ea8;
+  --accent: #34d399;
+  --accent-ink: #041a12;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", sans-serif;
+  background: radial-gradient(ellipse at top center, #0d2922 0%, var(--bg) 56%);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+nav.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 44px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+}
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nav-right a {
+  text-decoration: none; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  transition: border-color .15s, color .15s;
+}
+.nav-right a:hover { border-color: var(--border-strong); color: var(--text); }
+.nav-right a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.hero {
+  display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
+  padding: 12px 0 42px;
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { margin: 0 auto; }
+}
+.eyebrow {
+  display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--accent); background: var(--surface-2); border: 1px solid var(--border);
+  padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.05rem); line-height: 1.13; letter-spacing: -0.03em;
+  margin: 0 0 18px; font-weight: 700;
+}
+.lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 28px; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.96rem;
+  padding: 13px 24px; border-radius: 999px; transition: transform .15s, opacity .15s;
+}
+.cta:hover { transform: translateY(-1px); opacity: 0.94; }
+.cta-secondary {
+  display: inline-flex; align-items: center; text-decoration: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  font-weight: 600; font-size: 0.92rem; padding: 12px 20px; border-radius: 999px;
+}
+.cta-secondary:hover { border-color: var(--border-strong); }
+.hero-visual {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+  padding: 32px 24px; max-width: 320px; width: 100%;
+}
+.hero-visual img.app-icon {
+  width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+.hero-visual .badge-caption {
+  margin-top: 18px; font-size: 0.85rem; color: var(--muted); text-align: center;
+}
+.section { margin-top: 56px; }
+.section h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.06rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.shots {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+}
+.shots img {
+  width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block;
+}
+details {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 20px; margin-bottom: 12px;
+}
+summary { cursor: pointer; font-weight: 600; font-size: 0.98rem; }
+details p { margin: 12px 0 0; color: var(--muted); font-size: 0.93rem; }
+footer {
+  margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; color: var(--muted); font-size: 0.86rem;
+}
+footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top" aria-label="Primary">
+      <a class="brand" href="https://checkinn.piggydance.tech/">
+        <img src="https://checkinn.piggydance.tech/assets/icon-512.png" alt="Checkinn icon" width="32" height="32" />
+        <span>Checkinn</span>
+      </a>
+      <div class="nav-right">
+        <a href="https://checkinn.piggydance.tech/" class="active" hreflang="en">EN</a>
+        <a href="https://checkinn.piggydance.tech/zh/" hreflang="zh-Hans">简体中文</a>
+        <a href="https://checkinn.piggydance.tech/privacy.html">Privacy Policy</a>
+        <a href="https://checkinn.piggydance.tech/terms.html">Terms of Service</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Android NFC Work Tracker</div>
+          <h1>One NFC tap to log your workday.</h1>
+          <p class="lead">Place an NFC sticker on your desk or badge, tap your phone when you arrive or leave, and see clear daily progress, weekly trends, and monthly work-hour summaries — stored right on your device.</p>
+          <div class="hero-actions">
+            <a class="cta" href="https://play.google.com/store/apps/details?id=io.piggydance.checkinn" target="_blank" rel="noopener">Get on Google Play</a>
+            <a class="cta-secondary" href="#features">Explore Features</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="app-icon" src="https://checkinn.piggydance.tech/assets/icon-512.png" alt="Checkinn: NFC Work Tracker" width="132" height="132" />
+          <div class="badge-caption">Instant NFC tag read/write · Offline local records</div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <h2>Effortless Work-Hour Tracking</h2>
+        <div class="grid">
+        <div class="card"><h3>Tap-to-Check-In with NFC</h3><p>Read and write custom NFC tags (piggydance:// scheme or blank NDEF tags) to clock in and out in a single motion, with manual check-in always available.</p></div>
+        <div class="card"><h3>Weekly &amp; Monthly Insights</h3><p>Review daily durations, weekly summaries, and monthly check-in calendars at a glance.</p></div>
+        <div class="card"><h3>Daily Work Goal Tracking</h3><p>Track progress against your daily target hours cleanly without spreadsheets or complex timesheets.</p></div>
+        <div class="card"><h3>Local-Only &amp; 10 Languages</h3><p>All attendance logs stay privately on your Android device — no account required — with full support for 10 languages.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <details><summary>Does Checkinn upload my check-in history to any server?</summary><p>No. Checkinn stores your check-in timestamps and statistics strictly on your local Android device and does not even request internet permission in its core build.</p></details>
+        <details><summary>What kind of NFC tags work with Checkinn?</summary><p>Standard writable NFC NDEF tags (such as NTAG213/215/216 stickers) work seamlessly. You can also log or edit entries manually.</p></details>
+        <details><summary>How do I erase my records?</summary><p>You can remove records inside the app, clear Checkinn&#x27;s storage in Android Settings, or uninstall the app.</p></details>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 <a href="https://piggydance.tech/" style="margin-left:0;">PiggyDance</a> · Checkinn for Android</span>
+      <div>
+        <a href="https://piggydance.tech/">PiggyDance Studio</a>
+        <a href="https://checkinn.piggydance.tech/privacy.html">Privacy Policy</a>
+        <a href="https://checkinn.piggydance.tech/terms.html">Terms of Service</a>
+        <a href="mailto:narutow.cn@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5b90adfa9f64d0da597341a26cfbb3b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

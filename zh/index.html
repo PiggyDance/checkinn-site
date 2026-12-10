@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkinn — NFC 碰一碰工时打卡与考勤统计工具</title>
+  <meta name="description" content="在工位贴一张 NFC 标签，手机轻碰即可完成上下班打卡与工时记录。支持周/月统计视图、每日工时目标追踪、10 种语言与纯本地离线存储。" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://checkinn.piggydance.tech/zh/" />
+  <link rel="alternate" hreflang="en" href="https://checkinn.piggydance.tech/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://checkinn.piggydance.tech/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://checkinn.piggydance.tech/" />
+  <link rel="icon" href="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <link rel="apple-touch-icon" href="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <meta name="theme-color" content="#07080c" />
+  <meta property="og:site_name" content="Checkinn" />
+  <meta property="og:title" content="Checkinn — NFC 碰一碰工时打卡与考勤统计工具" />
+  <meta property="og:description" content="在工位贴一张 NFC 标签，手机轻碰即可完成上下班打卡与工时记录。支持周/月统计视图、每日工时目标追踪、10 种语言与纯本地离线存储。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://checkinn.piggydance.tech/zh/" />
+  <meta property="og:image" content="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Checkinn — NFC 碰一碰工时打卡与考勤统计工具" />
+  <meta name="twitter:description" content="在工位贴一张 NFC 标签，手机轻碰即可完成上下班打卡与工时记录。支持周/月统计视图、每日工时目标追踪、10 种语言与纯本地离线存储。" />
+  <meta name="twitter:image" content="https://checkinn.piggydance.tech/assets/icon-512.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Checkinn NFC 智能打卡",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Android 7.0+",
+  "inLanguage": "zh-CN",
+  "url": "https://checkinn.piggydance.tech/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=io.piggydance.checkinn",
+  "installUrl": "https://play.google.com/store/apps/details?id=io.piggydance.checkinn",
+  "image": "https://checkinn.piggydance.tech/assets/icon-512.png",
+  "description": "在工位贴一张 NFC 标签，手机轻碰即可完成上下班打卡与工时记录。支持周/月统计视图、每日工时目标追踪、10 种语言与纯本地离线存储。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PiggyDance",
+    "url": "https://piggydance.tech/",
+    "email": "narutow.cn@gmail.com"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "我的打卡记录会上传到云端吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。Checkinn 将您的所有打卡记录与工时统计完全保存在本机，核心版本甚至无需申请网络权限。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些类型的 NFC 标签？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持常见可读写 NDEF 格式的 NFC 贴纸（如 NTAG213/215/216），同时支持无标签手动打卡。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何彻底删除打卡数据？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在系统设置中清除 Checkinn 应用数据或卸载应用即可彻底移除所有本地记录。"
+      }
+    }
+  ]
+}
+  </script>
+  <style>
+:root {
+  --bg: #07080c;
+  --surface: #11131a;
+  --surface-2: #171a24;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #f5f5f7;
+  --muted: #9a9ea8;
+  --accent: #34d399;
+  --accent-ink: #041a12;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", sans-serif;
+  background: radial-gradient(ellipse at top center, #0d2922 0%, var(--bg) 56%);
+  color: var(--text);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+nav.top {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 44px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 11px; text-decoration: none;
+  font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+}
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nav-right a {
+  text-decoration: none; font-size: 0.84rem; padding: 6px 12px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  transition: border-color .15s, color .15s;
+}
+.nav-right a:hover { border-color: var(--border-strong); color: var(--text); }
+.nav-right a.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.hero {
+  display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center;
+  padding: 12px 0 42px;
+}
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { margin: 0 auto; }
+}
+.eyebrow {
+  display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--accent); background: var(--surface-2); border: 1px solid var(--border);
+  padding: 5px 13px; border-radius: 999px; margin-bottom: 18px;
+}
+h1 {
+  font-size: clamp(2rem, 4.6vw, 3.05rem); line-height: 1.13; letter-spacing: -0.03em;
+  margin: 0 0 18px; font-weight: 700;
+}
+.lead { color: var(--muted); font-size: 1.04rem; margin: 0 0 28px; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.96rem;
+  padding: 13px 24px; border-radius: 999px; transition: transform .15s, opacity .15s;
+}
+.cta:hover { transform: translateY(-1px); opacity: 0.94; }
+.cta-secondary {
+  display: inline-flex; align-items: center; text-decoration: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  font-weight: 600; font-size: 0.92rem; padding: 12px 20px; border-radius: 999px;
+}
+.cta-secondary:hover { border-color: var(--border-strong); }
+.hero-visual {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+  padding: 32px 24px; max-width: 320px; width: 100%;
+}
+.hero-visual img.app-icon {
+  width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+.hero-visual .badge-caption {
+  margin-top: 18px; font-size: 0.85rem; color: var(--muted); text-align: center;
+}
+.section { margin-top: 56px; }
+.section h2 { font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.06rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.shots {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;
+}
+.shots img {
+  width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--border); display: block;
+}
+details {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px 20px; margin-bottom: 12px;
+}
+summary { cursor: pointer; font-weight: 600; font-size: 0.98rem; }
+details p { margin: 12px 0 0; color: var(--muted); font-size: 0.93rem; }
+footer {
+  margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 14px; color: var(--muted); font-size: 0.86rem;
+}
+footer a { color: var(--muted); text-decoration: none; margin-left: 16px; }
+footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top" aria-label="Primary">
+      <a class="brand" href="https://checkinn.piggydance.tech/zh/">
+        <img src="https://checkinn.piggydance.tech/assets/icon-512.png" alt="Checkinn icon" width="32" height="32" />
+        <span>Checkinn</span>
+      </a>
+      <div class="nav-right">
+        <a href="https://checkinn.piggydance.tech/" hreflang="en">EN</a>
+        <a href="https://checkinn.piggydance.tech/zh/" class="active" hreflang="zh-Hans">简体中文</a>
+        <a href="https://checkinn.piggydance.tech/privacy.html">隐私政策</a>
+        <a href="https://checkinn.piggydance.tech/terms.html">用户协议</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Android NFC 智能打卡</div>
+          <h1>轻碰 NFC 标签，一秒记录工时。</h1>
+          <p class="lead">在工位或门禁旁贴一张 NFC 标签，到岗离岗轻碰手机即可自动记录打卡，清晰呈现每日工时进度与周/月统计报表，数据完全保留在您的本机。</p>
+          <div class="hero-actions">
+            <a class="cta" href="https://play.google.com/store/apps/details?id=io.piggydance.checkinn" target="_blank" rel="noopener">前往 Google Play 获取</a>
+            <a class="cta-secondary" href="#features">查看核心特性</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="app-icon" src="https://checkinn.piggydance.tech/assets/icon-512.png" alt="Checkinn NFC 智能打卡" width="132" height="132" />
+          <div class="badge-caption">NFC 标签读写 · 纯本地离线记录</div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <h2>清爽高效的工时管理</h2>
+        <div class="grid">
+        <div class="card"><h3>NFC 碰一碰快速打卡</h3><p>支持写入与识别自定义 NFC 标签，轻触即可打卡，同时支持随时手动补卡与管理记录。</p></div>
+        <div class="card"><h3>周视图与月视图统计</h3><p>自动汇总每日在岗时长、每周趋势与月度出勤日历，工时状况一目了然。</p></div>
+        <div class="card"><h3>每日工时目标追踪</h3><p>直观展示当日目标完成进度，告别繁琐的手动表格统计。</p></div>
+        <div class="card"><h3>纯本地隐私与 10 国语言</h3><p>打卡数据仅存储于设备本地，无需注册登录，支持中/英/日/韩/泰/越/法/西/俄等 10 种语言。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <h2>常见问题</h2>
+        <details><summary>我的打卡记录会上传到云端吗？</summary><p>不会。Checkinn 将您的所有打卡记录与工时统计完全保存在本机，核心版本甚至无需申请网络权限。</p></details>
+        <details><summary>支持哪些类型的 NFC 标签？</summary><p>支持常见可读写 NDEF 格式的 NFC 贴纸（如 NTAG213/215/216），同时支持无标签手动打卡。</p></details>
+        <details><summary>如何彻底删除打卡数据？</summary><p>在系统设置中清除 Checkinn 应用数据或卸载应用即可彻底移除所有本地记录。</p></details>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 <a href="https://piggydance.tech/" style="margin-left:0;">PiggyDance</a> · Checkinn Android 版</span>
+      <div>
+        <a href="https://piggydance.tech/">PiggyDance Studio</a>
+        <a href="https://checkinn.piggydance.tech/privacy.html">隐私政策</a>
+        <a href="https://checkinn.piggydance.tech/terms.html">用户协议</a>
+        <a href="mailto:narutow.cn@gmail.com">联系支持</a>
+      </div>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a5b90adfa9f64d0da597341a26cfbb3b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
